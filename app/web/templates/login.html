@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070b"><title>Вход · Antarctic</title><link rel="stylesheet" href="/static/web.css?v=5"></head>
+<body class="login-page">
+{% include "_icons.html" %}
+<header><div class="wrap bar"><a class="brand" href="/"><svg aria-hidden="true"><use href="#mark"/></svg>Antarctic</a><a class="back" href="/"><svg aria-hidden="true"><use href="#arrow"/></svg>На главную</a></div></header>
+<main class="entry wrap"><div class="iceberg" aria-hidden="true"></div><section class="auth panel" aria-labelledby="login-title"><svg class="auth-mark" aria-hidden="true"><use href="#mark"/></svg><h1 id="login-title">Личный кабинет</h1><p class="auth-lead">Каталог, баланс и ваши заказы на любом устройстве.</p>
+{% if error == 'google_disabled' %}<p class="auth-notice" role="alert">Google-вход ещё не настроен владельцем магазина.</p>{% endif %}
+{% if error == 'google_failed' %}<p class="auth-notice" role="alert">Не удалось завершить вход через Google. Попробуйте ещё раз.</p>{% endif %}
+{% if error == 'topup_link_invalid' %}<p class="auth-notice" role="alert">Ссылка пополнения истекла, уже использована или недоступна для этого аккаунта. Получите новую ссылку в Telegram-боте.</p>{% endif %}
+{% if error == 'google_state' %}<p class="auth-notice" role="alert">Сессия входа истекла. Откройте Google ещё раз.</p>{% endif %}
+<div id="auth-choices"><button id="telegram-login" class="btn primary" type="button"><svg aria-hidden="true"><use href="#tg"/></svg>Войти через Telegram</button><a class="btn glass" href="{% if google_enabled %}/auth/google{% else %}/login?error=google_disabled{% endif %}"><span class="google-logo" aria-hidden="true">G</span>Войти через Google</a><button class="guest" id="guest-login" type="button">Войти как гость <svg aria-hidden="true"><use href="#arrow"/></svg></button><small class="auth-footnote">В гостевом режиме можно смотреть каталог. Покупки и пополнение доступны после входа.</small></div>
+<section id="telegram-challenge" aria-labelledby="challenge-title" hidden><h2 id="challenge-title">Подтвердите в Telegram</h2><p>Откройте бота <a id="telegram-bot-name" target="_blank" rel="noopener"></a>, нажмите «Старт» и подтвердите вход.</p><div class="login-code"><small>Код входа Antarctic</small><button id="copy-login-code" type="button" aria-label="Скопировать код входа"><code id="login-code"></code><svg aria-hidden="true"><use href="#copy"/></svg></button></div><p class="auth-timer" id="challenge-timer"></p><a class="btn primary" id="open-telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tg"/></svg>Открыть Telegram</a><button class="guest" id="telegram-retry" type="button" hidden>Получить новый код</button><button class="auth-back" id="other-login" type="button">Другой способ входа</button></section>
+<p id="auth-status" role="status" aria-live="polite"></p></section></main>
+{% include "_footer.html" %}
+<script src="/static/site.js?v=5" defer></script><script src="/static/login.js?v=5" defer></script></body></html>

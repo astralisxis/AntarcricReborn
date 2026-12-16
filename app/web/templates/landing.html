@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#05070b"><title>Antarctic — номера для Telegram</title><link rel="stylesheet" href="/static/web.css?v=5"></head>
+<body id="home" class="landing-page">
+{% include "_icons.html" %}
+<header><div class="wrap bar"><a class="brand" href="#home"><svg><use href="#mark"/></svg>Antarctic</a>
+<nav id="nav"><a href="#home" class="active">Главная</a><a href="#how">Как это работает</a><a href="#faq">FAQ</a></nav>
+<div class="actions"><a data-account-link href="{{ catalog_url }}" class="login">Войти <svg><use href="#arrow"/></svg></a><button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg><use href="#menu"/></svg></button></div></div></header>
+<main class="wrap" id="front"><section class="hero" aria-labelledby="title">
+<div class="copy"><h1 id="title">Физические номера<br><span>для Telegram</span></h1>
+<p>Выберите страну и получите номер сразу после оплаты. Гарантия замены и поддержка включены.</p>
+<div class="actions"><a data-account-link href="{{ catalog_url }}" class="btn primary">Открыть каталог <svg><use href="#arrow"/></svg></a>{% if bot_username %}<a class="btn glass" href="https://t.me/{{ bot_username }}" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Telegram-бот</a>{% else %}<button class="btn glass" data-bot-unavailable><svg><use href="#tg"/></svg>Telegram-бот</button>{% endif %}</div></div>
+<div class="iceberg" aria-hidden="true"></div>
+</section>
+<section class="benefits" aria-label="Преимущества">
+<article><svg><use href="#zap"/></svg><div><h2>Мгновенная выдача</h2><p>Номер появится в ваших заказах автоматически после оплаты.</p></div></article>
+<article><svg><use href="#shield"/></svg><div><h2>Гарантия замены</h2><p>Если номер не работает, запросите замену в течение срока гарантии.</p></div></article>
+<article><svg><use href="#chat"/></svg><div><h2>Поддержка</h2><p>Задайте вопрос по заказу на сайте или в Telegram.</p></div></article>
+</section>
+<section class="block" id="how"><h2>Как это работает</h2><div class="steps"><article><b>01</b><h3>Выберите страну</h3><p>Найдите страну по названию или телефонному коду и посмотрите условия гарантии.</p></article><article><b>02</b><h3>Оплатите заказ</h3><p>Войдите в личный кабинет, пополните баланс и подтвердите сумму покупки.</p></article><article><b>03</b><h3>Откройте «Мои заказы»</h3><p>В карточке заказа вы найдёте номер, срок гарантии и ссылку на поддержку.</p></article></div><a class="btn glass" id="start" data-account-link href="{{ catalog_url }}">Начать покупки <svg><use href="#arrow"/></svg></a></section>
+<section class="block" id="faq"><h2>Частые вопросы</h2>
+<details><summary>Как узнать срок гарантии?</summary><p>Срок указан в карточке страны до оплаты. После покупки его можно посмотреть в разделе «Мои заказы».</p></details>
+<details><summary>Можно ли посмотреть каталог без регистрации?</summary><p>Да. Нажмите «Открыть каталог» и выберите гостевой режим. Вход в аккаунт понадобится при оформлении заказа.</p></details>
+<details><summary>Где найти историю покупок?</summary><p>Откройте свой профиль и выберите «Мои заказы». В нём сохраняются и текущие, и завершённые заказы.</p></details>
+<details><summary>Что делать, если номер не работает?</summary><p>Откройте заказ и запросите замену, пока действует гарантия. Если нужна помощь, напишите в поддержку и укажите номер заказа.</p></details></section></main>
+{% include "_footer.html" %}
+<script src="/static/site.js?v=5" defer></script>
+</body></html>
